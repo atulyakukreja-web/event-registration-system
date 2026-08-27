@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evently — Event Registration System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><span>✦</span> Evently</div>
+  <nav><a href="#events">Events</a><a href="#registrations">My Registrations</a><a href="#about">About</a></nav>
+  <button class="header-btn" onclick="openRegistration()">Register Now</button>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">TASK 12 · EVENT REGISTRATION SYSTEM</p>
+    <h1>Find an event.<br><i>Make it count.</i></h1>
+    <p>Discover upcoming events, explore the details, register in seconds, and keep all your registrations organized in one place.</p>
+    <a href="#events" class="primary">Explore Events →</a>
+  </div>
+  <div class="hero-event">
+    <span class="live">UPCOMING EVENT</span>
+    <div class="date-box"><b>28</b><small>AUG</small></div>
+    <h3>Future of Digital India</h3>
+    <p>Technology · Vadodara</p>
+    <div class="hero-bottom"><span>6:30 PM</span><span>250 seats</span></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><span>◫</span><div><b id="eventCount">0</b><small>Upcoming events</small></div></div>
+  <div><span>✓</span><div><b id="registrationCount">0</b><small>My registrations</small></div></div>
+  <div><span>●</span><div><b id="seatCount">0</b><small>Seats booked</small></div></div>
+</section>
+
+<section class="events" id="events">
+  <div class="section-head">
+    <div><p class="eyebrow">UPCOMING EVENTS</p><h2>Choose your next experience.</h2></div>
+  </div>
+  <div class="toolbar">
+    <div class="search"><span>⌕</span><input id="search" placeholder="Search event, venue or category..." oninput="renderEvents()"></div>
+    <select id="category" onchange="renderEvents()"><option value="All">All Categories</option><option>Technology</option><option>Business</option><option>Design</option><option>Education</option><option>Music</option><option>Sports</option></select>
+    <select id="eventSort" onchange="renderEvents()"><option value="date">Date: Soonest</option><option value="name">Name A–Z</option><option value="price">Price: Low to High</option></select>
+  </div>
+  <div class="event-grid" id="eventGrid"></div>
+  <div class="empty" id="eventEmpty">No events match your search.</div>
+</section>
+
+<section class="registrations" id="registrations">
+  <div class="section-head">
+    <div><p class="eyebrow">YOUR BOOKINGS</p><h2>My Registrations</h2></div>
+    <span class="saved">Saved in your browser</span>
+  </div>
+  <div id="registrationList"></div>
+</section>
+
+<section class="about" id="about">
+  <div><p class="eyebrow">PROJECT FEATURES</p><h2>Discover.<br>Register. Attend.</h2></div>
+  <div><p>✓ Browse upcoming events and details</p><p>✓ Search and filter events</p><p>✓ Register with participant information</p><p>✓ Manage and cancel registrations</p><p>✓ View registration statistics</p><p>✓ Store registration data with LocalStorage</p></div>
+</section>
+</main>
+
+<footer><div class="logo"><span>✦</span> Evently</div><p>Task 12 · HTML · CSS · JavaScript · 2026</p></footer>
+
+<div class="modal" id="registrationModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeRegistration()">×</button>
+    <p class="eyebrow">EVENT REGISTRATION</p>
+    <h2 id="modalTitle">Register for an Event</h2>
+    <div id="selectedEvent" class="selected-event"></div>
+    <form id="registrationForm">
+      <input type="hidden" id="eventId">
+      <label>Full Name<input id="name" required placeholder="Enter your full name"></label>
+      <div class="two">
+        <label>Email Address<input type="email" id="email" required placeholder="you@example.com"></label>
+        <label>Phone Number<input type="tel" id="phone" required placeholder="+91 98765 43210"></label>
+      </div>
+      <label>Number of Seats<select id="seats"><option value="1">1 Seat</option><option value="2">2 Seats</option><option value="3">3 Seats</option><option value="4">4 Seats</option></select></label>
+      <div class="form-actions"><button type="button" class="cancel" onclick="closeRegistration()">Cancel</button><button class="save" type="submit">Confirm Registration</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="detailsModal">
+  <div class="modal-box details-box">
+    <button class="close" onclick="closeDetails()">×</button>
+    <div id="detailsContent"></div>
+  </div>
+</div>
+
+<div class="modal" id="cancelModal">
+  <div class="modal-box small">
+    <div class="warning">!</div><h2>Cancel registration?</h2>
+    <p>This booking will be removed from your registrations.</p>
+    <div class="form-actions"><button class="cancel" onclick="closeCancel()">Keep It</button><button class="danger" onclick="confirmCancel()">Cancel Registration</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
